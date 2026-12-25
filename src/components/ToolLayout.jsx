@@ -1,11 +1,14 @@
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { TOOL_MAP, TOOLS } from '../data/tools.js';
+import { TOOL_SEO } from '../data/seo.js';
 import { getToolPath } from '../utils/router.js';
 import Link from './Link.jsx';
 import ToolIcon from './ToolIcon.jsx';
+import ToolSeoContent from './ToolSeoContent.jsx';
 
 export default function ToolLayout({ toolId, onNavigate, children }) {
   const tool = TOOL_MAP[toolId];
+  const seo = TOOL_SEO[toolId];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
@@ -57,27 +60,28 @@ export default function ToolLayout({ toolId, onNavigate, children }) {
         </nav>
       </div>
 
-      {/* Tool heading */}
+      {/* Tool heading & natural SEO intro */}
       {tool && (
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
-          <div>
-            <div className="text-[12px] font-medium text-zinc-500 mb-1">
-              <span>{tool.categoryLabel}</span>
-              <span className="mx-1.5 text-zinc-300" aria-hidden="true">·</span>
-              <span className="font-mono text-zinc-700">{tool.output}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-zinc-950">
-              {tool.title}
-            </h1>
-            <p className="text-[14px] text-zinc-600 mt-1 max-w-2xl">
-              {tool.description}
-            </p>
+        <div className="flex flex-col gap-2 pt-1 max-w-3xl">
+          <div className="text-[12px] font-medium text-zinc-500">
+            <span>{tool.categoryLabel}</span>
+            <span className="mx-1.5 text-zinc-300" aria-hidden="true">·</span>
+            <span className="font-mono text-zinc-700">{tool.output}</span>
           </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-zinc-950">
+            {seo?.h1 || tool.title}
+          </h1>
+          <p className="text-[14.5px] text-zinc-600 leading-relaxed">
+            {seo?.intro || tool.description}
+          </p>
         </div>
       )}
 
-      {/* Tool body */}
+      {/* Tool workspace */}
       <div>{children}</div>
+
+      {/* SEO guide, FAQ & related tools internal linking */}
+      <ToolSeoContent toolId={toolId} onNavigate={onNavigate} />
     </div>
   );
 }

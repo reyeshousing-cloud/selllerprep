@@ -53,8 +53,8 @@ export default function Dashboard({ activeCategory, onNavigate }) {
             <span className="text-emerald-700 font-semibold">100% private</span>
           </p>
 
-          <h1 className="text-4xl sm:text-[54px] font-bold tracking-[-0.04em] text-zinc-950 leading-[1.06] [text-wrap:balance]">
-            Sharp, private utilities for prepping your store.
+          <h1 className="text-4xl sm:text-[50px] font-bold tracking-[-0.04em] text-zinc-950 leading-[1.08] [text-wrap:balance]">
+            9 Free, Private Browser Tools for E-Commerce &amp; WhatsApp Sellers
           </h1>
 
           <p className="text-base sm:text-[17px] text-zinc-600 leading-relaxed max-w-xl">

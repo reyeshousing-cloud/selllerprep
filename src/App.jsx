@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
-import { CATEGORIES, TOOL_MAP } from './data/tools.js';
 import { useRouter } from './utils/router.js';
+import { applySeoHead } from './utils/seoHead.js';
 import Navbar from './components/Navbar.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import ToolLayout from './components/ToolLayout.jsx';
@@ -45,31 +45,11 @@ function renderActiveTool(toolId) {
 export default function App() {
   const { pathname, route, navigate } = useRouter();
 
-  // Scroll to top and sync document title / meta description per page
+  // Scroll to top and sync document title, meta description, OpenGraph, canonical, and JSON-LD
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-
-    let title = 'SellerPrep — 9 Free Browser Tools for Online & WhatsApp Sellers';
-    let description =
-      '9 Free Browser Tools for Online & WhatsApp Sellers — 100% Private client-side e-commerce prep kit.';
-
-    if (route.view === 'tool' && route.toolId && TOOL_MAP[route.toolId]) {
-      const tool = TOOL_MAP[route.toolId];
-      title = `${tool.title} — SellerPrep`;
-      description = `${tool.description} Free, private, 100% client-side.`;
-    } else if (route.view === 'dashboard' && route.category !== 'all') {
-      const cat = CATEGORIES.find((c) => c.id === route.category);
-      if (cat) {
-        title = `${cat.label} Tools — SellerPrep`;
-      }
-    } else if (route.view === 'not-found') {
-      title = 'Page Not Found — SellerPrep';
-    }
-
-    document.title = title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', description);
-  }, [pathname, route.view, route.toolId, route.category]);
+    applySeoHead(route);
+  }, [pathname, route]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">

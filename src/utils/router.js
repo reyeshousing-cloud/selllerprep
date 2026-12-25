@@ -1,13 +1,30 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CATEGORIES, TOOL_MAP } from '../data/tools.js';
 
+export const TOOL_SLUGS = {
+  'whatsapp-card': 'whatsappcard',
+  'csv-cleaner': 'csvcleaner',
+  'price-updater': 'priceupdater',
+  'badge-stamper': 'badgestamper',
+  'square-padder': 'squarepadder',
+  'webp-compressor': 'webpcompressor',
+  'shipping-label': 'shippinglabel',
+  'barcode-sheet': 'barcodesheet',
+  'invoice-receipt': 'invoicereceipt',
+};
+
+const SLUG_TO_TOOL_ID = Object.fromEntries(
+  Object.entries(TOOL_SLUGS).map(([id, slug]) => [slug, id])
+);
+
 export function getCategoryPath(categoryId) {
   if (!categoryId || categoryId === 'all') return '/';
-  return `/category/${categoryId}`;
+  return `/${categoryId}`;
 }
 
 export function getToolPath(toolId) {
-  return `/tools/${toolId}`;
+  const slug = TOOL_SLUGS[toolId] || toolId;
+  return `/${slug}`;
 }
 
 export function parseLocation(pathname = window.location.pathname) {
@@ -17,23 +34,21 @@ export function parseLocation(pathname = window.location.pathname) {
     return { view: 'dashboard', category: 'all', toolId: null };
   }
 
-  const catMatch = clean.match(/^\/category\/([a-z0-9-]+)$/i);
-  if (catMatch) {
-    const id = catMatch[1].toLowerCase();
-    const exists = CATEGORIES.some((c) => c.id === id);
-    if (exists) {
-      return { view: 'dashboard', category: id, toolId: null };
-    }
-    return { view: 'not-found', category: 'all', toolId: null };
-  }
+  const singleMatch = clean.match(/^\/([a-z0-9-]+)$/i);
+  if (singleMatch) {
+    const slug = singleMatch[1].toLowerCase();
 
-  const toolMatch = clean.match(/^\/tools\/([a-z0-9-]+)$/i);
-  if (toolMatch) {
-    const id = toolMatch[1].toLowerCase();
-    if (TOOL_MAP[id]) {
-      return { view: 'tool', category: TOOL_MAP[id].category, toolId: id };
+    // Check category routes: /images, /csv, /pdf
+    const cat = CATEGORIES.find((c) => c.id === slug && c.id !== 'all');
+    if (cat) {
+      return { view: 'dashboard', category: cat.id, toolId: null };
     }
-    return { view: 'not-found', category: 'all', toolId: null };
+
+    // Check direct tool routes: /priceupdater, /csvcleaner, etc.
+    const toolId = SLUG_TO_TOOL_ID[slug];
+    if (toolId && TOOL_MAP[toolId]) {
+      return { view: 'tool', category: TOOL_MAP[toolId].category, toolId };
+    }
   }
 
   return { view: 'not-found', category: 'all', toolId: null };

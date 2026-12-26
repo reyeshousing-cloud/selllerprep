@@ -19,6 +19,21 @@ export default function ToolSeoContent({ toolId, onNavigate }) {
 
   return (
     <div className="mt-14 pt-12 border-t border-zinc-200 space-y-12">
+      {/* Tool overview (moved below the workspace so users reach controls first) */}
+      {seo.intro && (
+        <section aria-labelledby="about-tool-heading" className="max-w-3xl space-y-2">
+          <h2
+            id="about-tool-heading"
+            className="text-xl font-bold tracking-[-0.02em] text-zinc-950"
+          >
+            About this tool
+          </h2>
+          <p className="text-[14.5px] text-zinc-600 leading-relaxed">
+            {seo.intro}
+          </p>
+        </section>
+      )}
+
       {/* 3-Step How to Use */}
       <section aria-labelledby="how-to-use-heading" className="space-y-5">
         <div className="space-y-1">

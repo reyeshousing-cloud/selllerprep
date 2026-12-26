@@ -60,20 +60,17 @@ export default function ToolLayout({ toolId, onNavigate, children }) {
         </nav>
       </div>
 
-      {/* Tool heading & natural SEO intro */}
+      {/* Compact tool heading — full intro & guides sit below the workspace */}
       {tool && (
-        <div className="flex flex-col gap-2 pt-1 max-w-3xl">
-          <div className="text-[12px] font-medium text-zinc-500">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-zinc-950">
+            {seo?.h1 || tool.title}
+          </h1>
+          <div className="text-[12px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
             <span>{tool.categoryLabel}</span>
             <span className="mx-1.5 text-zinc-300" aria-hidden="true">·</span>
             <span className="font-mono text-zinc-700">{tool.output}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-zinc-950">
-            {seo?.h1 || tool.title}
-          </h1>
-          <p className="text-[14.5px] text-zinc-600 leading-relaxed">
-            {seo?.intro || tool.description}
-          </p>
         </div>
       )}
 

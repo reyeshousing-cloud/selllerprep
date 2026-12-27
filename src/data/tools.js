@@ -25,6 +25,13 @@ export const TOOLS = [
     badgeTone: 'emerald',
     icon: 'Smartphone',
     output: 'PNG',
+    theme: {
+      gradient: 'from-emerald-500 to-teal-600',
+      solid: 'bg-emerald-600',
+      text: 'text-emerald-700',
+      border: 'border-emerald-500',
+      soft: 'bg-emerald-50',
+    },
   },
   {
     id: 'csv-cleaner',
@@ -37,6 +44,13 @@ export const TOOLS = [
     badgeTone: 'slate',
     icon: 'FileSpreadsheet',
     output: 'CSV',
+    theme: {
+      gradient: 'from-blue-600 to-indigo-700',
+      solid: 'bg-blue-600',
+      text: 'text-blue-700',
+      border: 'border-blue-600',
+      soft: 'bg-blue-50',
+    },
   },
   {
     id: 'price-updater',
@@ -49,6 +63,13 @@ export const TOOLS = [
     badgeTone: 'emerald',
     icon: 'Percent',
     output: 'CSV',
+    theme: {
+      gradient: 'from-amber-500 to-orange-600',
+      solid: 'bg-amber-600',
+      text: 'text-amber-700',
+      border: 'border-amber-500',
+      soft: 'bg-amber-50',
+    },
   },
   {
     id: 'badge-stamper',
@@ -61,6 +82,13 @@ export const TOOLS = [
     badgeTone: 'slate',
     icon: 'Tag',
     output: 'PNG / ZIP',
+    theme: {
+      gradient: 'from-rose-500 to-pink-600',
+      solid: 'bg-rose-600',
+      text: 'text-rose-700',
+      border: 'border-rose-500',
+      soft: 'bg-rose-50',
+    },
   },
   {
     id: 'square-padder',
@@ -73,6 +101,13 @@ export const TOOLS = [
     badgeTone: null,
     icon: 'Maximize2',
     output: 'PNG / ZIP',
+    theme: {
+      gradient: 'from-indigo-500 to-violet-600',
+      solid: 'bg-indigo-600',
+      text: 'text-indigo-700',
+      border: 'border-indigo-500',
+      soft: 'bg-indigo-50',
+    },
   },
   {
     id: 'webp-compressor',
@@ -85,6 +120,13 @@ export const TOOLS = [
     badgeTone: 'emerald',
     icon: 'Minimize2',
     output: 'WebP / ZIP',
+    theme: {
+      gradient: 'from-sky-500 to-cyan-600',
+      solid: 'bg-sky-600',
+      text: 'text-sky-700',
+      border: 'border-sky-500',
+      soft: 'bg-sky-50',
+    },
   },
   {
     id: 'shipping-label',
@@ -97,6 +139,13 @@ export const TOOLS = [
     badgeTone: 'slate',
     icon: 'Truck',
     output: '4×6 PDF',
+    theme: {
+      gradient: 'from-slate-800 to-zinc-950',
+      solid: 'bg-slate-900',
+      text: 'text-slate-800',
+      border: 'border-slate-900',
+      soft: 'bg-slate-100',
+    },
   },
   {
     id: 'barcode-sheet',
@@ -109,6 +158,13 @@ export const TOOLS = [
     badgeTone: null,
     icon: 'ScanBarcode',
     output: 'A4 PDF',
+    theme: {
+      gradient: 'from-teal-600 to-emerald-800',
+      solid: 'bg-teal-700',
+      text: 'text-teal-700',
+      border: 'border-teal-600',
+      soft: 'bg-teal-50',
+    },
   },
   {
     id: 'invoice-receipt',
@@ -121,6 +177,13 @@ export const TOOLS = [
     badgeTone: 'emerald',
     icon: 'Receipt',
     output: 'A4 PDF',
+    theme: {
+      gradient: 'from-violet-600 to-fuchsia-600',
+      solid: 'bg-violet-600',
+      text: 'text-violet-700',
+      border: 'border-violet-600',
+      soft: 'bg-violet-50',
+    },
   },
 ];
 

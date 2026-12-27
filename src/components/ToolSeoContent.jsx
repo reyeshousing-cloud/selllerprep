@@ -128,24 +128,32 @@ export default function ToolSeoContent({ toolId, onNavigate }) {
               key={tool.id}
               to={getToolPath(tool.id)}
               onNavigate={onNavigate}
-              className="group bg-white hover:bg-[#FCFCFD] p-5 flex flex-col gap-2 transition-colors"
+              className="group bg-white hover:bg-[#FCFCFD] p-5 flex flex-col gap-3 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-[12px] font-medium text-zinc-500">
-                  <ToolIcon name={tool.icon} className="w-4 h-4 text-zinc-700" />
-                  <span>{tool.categoryLabel}</span>
+                <span
+                  className={`w-9 h-9 rounded-lg bg-gradient-to-br ${
+                    tool.theme?.gradient || 'from-emerald-500 to-teal-600'
+                  } text-white flex items-center justify-center shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                >
+                  <ToolIcon name={tool.icon} className="w-4 h-4" />
                 </span>
                 <ArrowUpRight
                   className="w-4 h-4 text-zinc-300 group-hover:text-zinc-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                   aria-hidden="true"
                 />
               </div>
-              <h3 className="text-[15px] font-semibold text-zinc-950 leading-snug">
-                {tool.title}
-              </h3>
-              <p className="text-[12.5px] text-zinc-600 leading-relaxed">
-                {tool.description}
-              </p>
+              <div className="space-y-1">
+                <div className={`text-[11px] font-medium ${tool.theme?.text || 'text-zinc-500'}`}>
+                  {tool.categoryLabel} · <span className="font-mono text-zinc-500">{tool.output}</span>
+                </div>
+                <h3 className="text-[15px] font-semibold text-zinc-950 leading-snug">
+                  {tool.title}
+                </h3>
+                <p className="text-[12.5px] text-zinc-600 leading-relaxed">
+                  {tool.description}
+                </p>
+              </div>
             </Link>
           ))}
         </div>

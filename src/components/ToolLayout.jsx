@@ -9,11 +9,14 @@ import ToolSeoContent from './ToolSeoContent.jsx';
 export default function ToolLayout({ toolId, onNavigate, children }) {
   const tool = TOOL_MAP[toolId];
   const seo = TOOL_SEO[toolId];
+  const gradient = tool?.theme?.gradient || 'from-emerald-500 to-teal-600';
+  const activeBorder = tool?.theme?.border || 'border-zinc-950';
+  const activeText = tool?.theme?.text || 'text-emerald-600';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
       {/* Breadcrumb & unboxed privacy guarantee */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <Link
           to="/"
           onNavigate={onNavigate}
@@ -45,13 +48,13 @@ export default function ToolLayout({ toolId, onNavigate, children }) {
                 aria-current={active ? 'page' : undefined}
                 className={`inline-flex items-center gap-1.5 pb-2.5 text-[12.5px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                   active
-                    ? 'text-zinc-950 border-zinc-950 font-semibold'
+                    ? `text-zinc-950 ${activeBorder} font-semibold`
                     : 'text-zinc-500 border-transparent hover:text-zinc-900'
                 }`}
               >
                 <ToolIcon
                   name={t.icon}
-                  className={`w-3.5 h-3.5 ${active ? 'text-emerald-600' : 'text-zinc-400'}`}
+                  className={`w-3.5 h-3.5 ${active ? activeText : 'text-zinc-400'}`}
                 />
                 <span>{t.shortTitle}</span>
               </Link>
@@ -60,16 +63,25 @@ export default function ToolLayout({ toolId, onNavigate, children }) {
         </nav>
       </div>
 
-      {/* Compact tool heading — full intro & guides sit below the workspace */}
+      {/* Compact lively color-contrasted tool title banner */}
       {tool && (
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-zinc-950">
-            {seo?.h1 || tool.title}
-          </h1>
-          <div className="text-[12px] font-medium text-zinc-500 whitespace-nowrap shrink-0">
+        <div
+          className={`relative overflow-hidden rounded-xl bg-gradient-to-r ${gradient} text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm`}
+        >
+          <div className="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full bg-white/10" />
+          <div className="relative flex items-center gap-3.5 min-w-0">
+            <span className="w-10 h-10 rounded-lg bg-white/20 border border-white/25 backdrop-blur-xs flex items-center justify-center shrink-0">
+              <ToolIcon name={tool.icon} className="w-5 h-5 text-white" />
+            </span>
+            <h1 className="text-lg sm:text-2xl font-bold tracking-[-0.025em] text-white truncate">
+              {seo?.h1 || tool.title}
+            </h1>
+          </div>
+
+          <div className="relative flex items-center gap-2 text-[12px] font-medium text-white/90 whitespace-nowrap shrink-0">
             <span>{tool.categoryLabel}</span>
-            <span className="mx-1.5 text-zinc-300" aria-hidden="true">·</span>
-            <span className="font-mono text-zinc-700">{tool.output}</span>
+            <span aria-hidden="true" className="text-white/50">·</span>
+            <span className="font-mono font-semibold text-white">{tool.output}</span>
           </div>
         </div>
       )}

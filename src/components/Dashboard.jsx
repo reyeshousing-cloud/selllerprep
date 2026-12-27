@@ -136,9 +136,9 @@ export default function Dashboard({ activeCategory, onNavigate }) {
               >
                 <ToolPreview toolId={tool.id} />
 
-                <div className="mt-5 flex items-center justify-between gap-2 text-[11px] font-medium">
-                  <div className="flex items-center gap-1.5 text-zinc-500 truncate">
-                    <span>{tool.categoryLabel}</span>
+                <div className="mt-4 flex items-center justify-between gap-2 text-[11px] font-medium">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className={tool.theme?.text || 'text-zinc-500'}>{tool.categoryLabel}</span>
                     <span aria-hidden="true" className="text-zinc-300">·</span>
                     <span className="font-mono text-zinc-600">{tool.output}</span>
                   </div>
@@ -147,7 +147,7 @@ export default function Dashboard({ activeCategory, onNavigate }) {
                       className={`whitespace-nowrap shrink-0 ${
                         tool.badgeTone === 'emerald'
                           ? 'text-emerald-700 font-semibold'
-                          : 'text-zinc-400'
+                          : 'text-zinc-500'
                       }`}
                     >
                       {tool.badge}
@@ -155,7 +155,7 @@ export default function Dashboard({ activeCategory, onNavigate }) {
                   )}
                 </div>
 
-                <div className="mt-2 flex items-start justify-between gap-3">
+                <div className="mt-1.5 flex items-start justify-between gap-3">
                   <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-zinc-950 leading-snug">
                     {tool.title}
                   </h2>
